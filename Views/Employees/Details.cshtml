@@ -1,0 +1,70 @@
+@model EmployeeProjectMgmt.Models.Employee
+
+@{
+    ViewData["Title"] = "Employee Details";
+    var assignedProjects = ViewBag.AssignedProjects as List<dynamic> ?? new List<dynamic>();
+}
+
+<div class="page-header mb-4">
+    <h1><i class="bi bi-person-circle me-2"></i>@Model.Name</h1>
+    <p class="text-muted">Employee Details</p>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-dark text-white">Personal Info</div>
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-4">ID</dt>
+                    <dd class="col-sm-8">@Model.Id</dd>
+                    <dt class="col-sm-4">Name</dt>
+                    <dd class="col-sm-8"><strong>@Model.Name</strong></dd>
+                    <dt class="col-sm-4">Email</dt>
+                    <dd class="col-sm-8"><a href="mailto:@Model.Email">@Model.Email</a></dd>
+                    <dt class="col-sm-4">Position</dt>
+                    <dd class="col-sm-8"><span class="badge bg-secondary">@Model.Position</span></dd>
+                    <dt class="col-sm-4">Department</dt>
+                    <dd class="col-sm-8">
+                        <span class="badge bg-info text-dark">@Model.Department?.Name</span>
+                    </dd>
+                </dl>
+            </div>
+        </div>
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning me-2"><i class="bi bi-pencil me-1"></i>Edit</a>
+        <a asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-1"></i>Back</a>
+    </div>
+
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-dark text-white">
+                <i class="bi bi-kanban me-1"></i> Assigned Projects
+                <span class="badge bg-light text-dark ms-2">@Model.EmployeeProjects.Count</span>
+            </div>
+            @if (!Model.EmployeeProjects.Any())
+            {
+                <div class="card-body text-muted fst-italic">No projects assigned yet.</div>
+            }
+            else
+            {
+                <ul class="list-group list-group-flush">
+                    @foreach (var ep in Model.EmployeeProjects)
+                    {
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <i class="bi bi-folder me-2 text-primary"></i>
+                                <strong>@ep.Project?.Title</strong>
+                                <br />
+                                <small class="text-muted">@ep.Project?.Description</small>
+                            </div>
+                            <div class="text-end">
+                                <small class="text-muted d-block">Assigned</small>
+                                <span class="badge bg-success">@ep.AssignedDate.ToString("MMM dd, yyyy")</span>
+                            </div>
+                        </li>
+                    }
+                </ul>
+            }
+        </div>
+    </div>
+</div>

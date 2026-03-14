@@ -1,0 +1,49 @@
+@model EmployeeProjectMgmt.Models.Department
+
+@{
+    ViewData["Title"] = "Department Details";
+}
+
+<div class="page-header mb-4">
+    <h1><i class="bi bi-building me-2"></i>@Model.Name</h1>
+    <p class="text-muted">Department Details</p>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-dark text-white">Department Info</div>
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-4">ID</dt>
+                    <dd class="col-sm-8">@Model.Id</dd>
+                    <dt class="col-sm-4">Name</dt>
+                    <dd class="col-sm-8">@Model.Name</dd>
+                    <dt class="col-sm-4">Employees</dt>
+                    <dd class="col-sm-8"><span class="badge bg-info text-dark fs-6">@Model.Employees.Count</span></dd>
+                </dl>
+            </div>
+        </div>
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning me-2"><i class="bi bi-pencil me-1"></i>Edit</a>
+        <a asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-1"></i>Back</a>
+    </div>
+
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-dark text-white">Employees in this Department</div>
+            <ul class="list-group list-group-flush">
+                @if (!Model.Employees.Any())
+                {
+                    <li class="list-group-item text-muted fst-italic">No employees assigned yet.</li>
+                }
+                @foreach (var emp in Model.Employees)
+                {
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span><i class="bi bi-person-circle me-2"></i>@emp.Name</span>
+                        <span class="badge bg-secondary">@emp.Position</span>
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+</div>

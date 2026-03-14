@@ -1,0 +1,75 @@
+@model EmployeeProjectMgmt.Models.Project
+@using EmployeeProjectMgmt.Models
+
+@{
+    ViewData["Title"] = "Create Project";
+    var allEmployees = ViewBag.AllEmployees as List<Employee> ?? new List<Employee>();
+}
+
+<div class="page-header mb-4">
+    <h1><i class="bi bi-folder-plus me-2"></i>Create Project</h1>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <form asp-action="Create">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Title" class="form-label fw-bold"></label>
+                        <input asp-for="Title" class="form-control" placeholder="Project title" />
+                        <span asp-validation-for="Title" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Description" class="form-label fw-bold"></label>
+                        <textarea asp-for="Description" class="form-control" rows="3" placeholder="Project description"></textarea>
+                        <span asp-validation-for="Description" class="text-danger"></span>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="StartDate" class="form-label fw-bold"></label>
+                            <input asp-for="StartDate" type="date" class="form-control" />
+                            <span asp-validation-for="StartDate" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="EndDate" class="form-label fw-bold"></label>
+                            <input asp-for="EndDate" type="date" class="form-control" />
+                            <span asp-validation-for="EndDate" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Assign Employees</label>
+                        <div class="border rounded p-3 bg-light" style="max-height: 200px; overflow-y: auto;">
+                            @if (!allEmployees.Any())
+                            {
+                                <p class="text-muted mb-0">No employees available.</p>
+                            }
+                            @foreach (var emp in allEmployees)
+                            {
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="selectedEmployees"
+                                           value="@emp.Id" id="emp_@emp.Id" />
+                                    <label class="form-check-label" for="emp_@emp.Id">
+                                        <strong>@emp.Name</strong>
+                                        <span class="badge bg-secondary ms-1">@emp.Position</span>
+                                        <small class="text-muted ms-1">(@emp.Department?.Name)</small>
+                                    </label>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary"><i class="bi bi-check-circle me-1"></i>Create</button>
+                        <a asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-x-circle me-1"></i>Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

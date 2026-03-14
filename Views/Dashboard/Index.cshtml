@@ -1,0 +1,121 @@
+@model IEnumerable<EmployeeProjectMgmt.Models.Project>
+
+@{
+    ViewData["Title"] = "Project Dashboard";
+}
+
+<div class="page-header mb-4">
+    <h1><i class="bi bi-speedometer2 me-2"></i>Project Dashboard</h1>
+    <p class="text-muted">Overview of all projects, their assigned employees and departments</p>
+</div>
+
+@* Department Stats Row *@
+@if (ViewBag.DeptStats != null)
+{
+    <div class="row mb-4">
+        @foreach (var stat in (dynamic)ViewBag.DeptStats)
+        {
+            <div class="col-md-4 mb-3">
+                <div class="card shadow-sm border-0 bg-dark text-white">
+                    <div class="card-body d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="mb-0">@stat.DepartmentName</h5>
+                            <small class="text-muted">Department</small>
+                        </div>
+                        <div class="text-end">
+                            <span class="display-6 fw-bold text-info">@stat.EmployeeCount</span>
+                            <small class="d-block text-muted">Employees</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+@* Project Cards *@
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No projects found. <a asp-controller="Projects" asp-action="Create">Create one</a>.</div>
+}
+
+<div class="row">
+    @foreach (var project in Model)
+    {
+        <div class="col-lg-6 mb-4">
+            <div class="card shadow h-100">
+                <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                    <div>
+                        <i class="bi bi-folder2 me-2"></i>
+                        <strong>@project.Title</strong>
+                    </div>
+                    <span class="badge bg-light text-dark">
+                        @project.EmployeeProjects.Count employee(s)
+                    </span>
+                </div>
+
+                <div class="card-body">
+                    <p class="card-text text-muted">@project.Description</p>
+
+                    <div class="d-flex gap-4 mb-3 text-sm">
+                        <div>
+                            <small class="text-muted d-block">Start</small>
+                            <strong>@project.StartDate.ToString("MMM dd, yyyy")</strong>
+                        </div>
+                        <div>
+                            <small class="text-muted d-block">End</small>
+                            @if (project.EndDate.HasValue)
+                            {
+                                <strong>@project.EndDate.Value.ToString("MMM dd, yyyy")</strong>
+                            }
+                            else
+                            {
+                                <span class="badge bg-success">Ongoing</span>
+                            }
+                        </div>
+                    </div>
+
+                    @if (project.EmployeeProjects.Any())
+                    {
+                        <h6 class="mt-3 mb-2"><i class="bi bi-people me-1"></i>Assigned Employees</h6>
+                        <ul class="list-group list-group-flush">
+                            @foreach (var ep in project.EmployeeProjects)
+                            {
+                                <li class="list-group-item px-0 d-flex justify-content-between align-items-center border-bottom py-2">
+                                    <div>
+                                        <i class="bi bi-person-circle me-2 text-primary"></i>
+                                        <strong>@ep.Employee?.Name</strong>
+                                        <span class="badge bg-secondary ms-2">@ep.Employee?.Position</span>
+                                        <br />
+                                        <small class="text-muted ms-4">
+                                            <i class="bi bi-building me-1"></i>@ep.Employee?.Department?.Name
+                                        </small>
+                                    </div>
+                                    <div class="text-end">
+                                        <small class="text-muted d-block">Since</small>
+                                        <small class="badge bg-info text-dark">@ep.AssignedDate.ToString("MMM dd, yyyy")</small>
+                                    </div>
+                                </li>
+                            }
+                        </ul>
+                    }
+                    else
+                    {
+                        <p class="text-muted fst-italic mt-2">No employees assigned yet.</p>
+                    }
+                </div>
+
+                <div class="card-footer bg-transparent">
+                    <a asp-controller="Projects" asp-action="Details" asp-route-id="@project.Id"
+                       class="btn btn-sm btn-outline-primary me-2">
+                        <i class="bi bi-eye me-1"></i>View Details
+                    </a>
+                    <a asp-controller="Projects" asp-action="Edit" asp-route-id="@project.Id"
+                       class="btn btn-sm btn-outline-warning">
+                        <i class="bi bi-pencil me-1"></i>Edit
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
